@@ -54,6 +54,8 @@
       gtag('consent', 'default', enabled);
       if (choice === 'granted') gtag('consent', 'update', enabled);
       window.gtag = gtag;
+      // Suppress the automatic initial hit before tag startup. Quartz owns page views.
+      gtag('set', { send_page_view: false });
       gtag('js', new Date());
       gtag('config', "G-2FP59HWECJ", { send_page_view: false, allow_google_signals: false,
         allow_ad_personalization_signals: false, cookie_prefix: prefix,
